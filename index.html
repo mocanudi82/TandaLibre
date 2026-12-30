@@ -1004,6 +1004,7 @@ $('wcG').onclick=async()=>{const c=$('wcC').value.trim();if(!/^[0-9a-f]{32}$/i.t
 $('wcX').onclick=()=>{wS={cid:wS.cid};wMe='';wSave();spD=[];spP=[];cur2=null;spOn=0;wUi();spStat()};$('wcP').onclick=async()=>{try{await navigator.clipboard.writeText(wR);toast('Address copied')}catch{toast(wR)}};
 if(web){if(wS.cid)$('wcC').value=wS.cid;const p=new URLSearchParams(location.search),c=p.get('code'),er=p.get('error');if(p.get('state')&&(c||er)){history.replaceState(null,'',location.pathname+'#spotify');if(er||p.get('state')!==wS.st){toast('Spotify was not connected');wUi()}else wTok({grant_type:'authorization_code',code:c,redirect_uri:wR,code_verifier:wS.v}).then(()=>{wUi();drawMu();spOn=1;spLoad();toast('Spotify connected')},e=>{wUi();toast(e.message)})}}
 wUi();spCan().then(()=>lkS());
+window.__tlBusy=()=>live>=0||!!cur&&!au.paused;
 /* night checks and energy */
 const oy=t=>O.find(o=>o.n===t?.orch)?.y;
 function extra(){uiN();const ts=night.slots.map(s=>byId(s.t)),pt=[];let x=0;const tot=night.slots.reduce((a,s)=>a+slen(s),0)||1;night.slots.forEach((s,i)=>{const w=slen(s)/tot*1000,y=oy(ts[i]);if(y!=null)pt.push([x+w/2,50-y/23*44]);x+=w});
@@ -1287,4 +1288,12 @@ let wkI='';function uiN(){lkS();const wz=lib.length+'|'+PRE.length;if(wz!==wkI){
 $('inG').onclick=()=>$('fill').click();
 draw();navOn();pv();spGo();
 }
-</script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
+</script><style>#upd{position:fixed;left:50%;bottom:calc(var(--ub,0px) + 14px);transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:12px;white-space:nowrap;background:#17363a;color:#fff;border:2px solid #4fbbbc;border-radius:999px;padding:7px 8px 7px 18px;font-weight:600;font-size:17px;box-shadow:0 8px 24px #0004}#upd[hidden]{display:none}#upd button{min-height:44px;border:0;border-radius:999px;background:#f39120;color:#17262a;font-weight:600;padding:0 18px}</style><div id="upd" role="status" hidden>New version<button id="updB">Update</button></div><script>
+(()=>{if(!('serviceWorker'in navigator))return;const N=navigator.serviceWorker,had=!!N.controller,d=document.getElementById('upd');let on=0;
+/* waits until the music has stopped, and sits above whatever is fixed at the bottom */
+const show=()=>{if(!on)return;const busy=window.__tlBusy?.()||document.querySelector('dialog[open]');if(!busy){const h=innerHeight;let t=h;for(const e of document.querySelectorAll('#nav,nav,#pl')){const r=e.getBoundingClientRect(),p=getComputedStyle(e);if(p.position==='fixed'&&p.display!=='none'&&r.height&&r.bottom>h-140&&r.top>h/2)t=Math.min(t,r.top)}d.style.setProperty('--ub',h-t+'px')}d.hidden=!!busy};
+const w=x=>{if(!x||!had)return;const f=()=>{if(x.state==='activated'){on=1;show()}};f();x.addEventListener('statechange',f)};setInterval(show,2000);
+document.getElementById('updB').onclick=()=>location.reload();
+addEventListener('load',()=>N.register('sw.js',{updateViaCache:'none'}).then(r=>{w(r.installing);w(r.waiting);r.addEventListener('updatefound',()=>w(r.installing));const c=()=>{if(!document.hidden)r.update().catch(()=>{})};document.addEventListener('visibilitychange',c);setInterval(c,18e5)}).catch(()=>{}))})()
+</script>
+</body></html>

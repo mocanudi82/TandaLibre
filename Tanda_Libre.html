@@ -1004,6 +1004,7 @@ $('wcG').onclick=async()=>{const c=$('wcC').value.trim();if(!/^[0-9a-f]{32}$/i.t
 $('wcX').onclick=()=>{wS={cid:wS.cid};wMe='';wSave();spD=[];spP=[];cur2=null;spOn=0;wUi();spStat()};$('wcP').onclick=async()=>{try{await navigator.clipboard.writeText(wR);toast('Address copied')}catch{toast(wR)}};
 if(web){if(wS.cid)$('wcC').value=wS.cid;const p=new URLSearchParams(location.search),c=p.get('code'),er=p.get('error');if(p.get('state')&&(c||er)){history.replaceState(null,'',location.pathname+'#spotify');if(er||p.get('state')!==wS.st){toast('Spotify was not connected');wUi()}else wTok({grant_type:'authorization_code',code:c,redirect_uri:wR,code_verifier:wS.v}).then(()=>{wUi();drawMu();spOn=1;spLoad();toast('Spotify connected')},e=>{wUi();toast(e.message)})}}
 wUi();spCan().then(()=>lkS());
+window.__tlBusy=()=>live>=0||!!cur&&!au.paused;
 /* night checks and energy */
 const oy=t=>O.find(o=>o.n===t?.orch)?.y;
 function extra(){uiN();const ts=night.slots.map(s=>byId(s.t)),pt=[];let x=0;const tot=night.slots.reduce((a,s)=>a+slen(s),0)||1;night.slots.forEach((s,i)=>{const w=slen(s)/tot*1000,y=oy(ts[i]);if(y!=null)pt.push([x+w/2,50-y/23*44]);x+=w});
