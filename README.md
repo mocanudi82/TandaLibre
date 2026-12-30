@@ -8,4 +8,6 @@ A free tool for tango DJs and dancers: plan a night, build tandas, play your own
 
 **One file for a computer:** [Tanda_Libre.html](https://mocanudi82.github.io/TandaLibre/Tanda_Libre.html). Save it and open it in a browser.
 
+**Connect Spotify:** in the app, open More, then Spotify, and follow the four steps. You can then play songs and create or change playlists. Use only the Client ID. Never put a Client Secret here or in the app.
+
 Your nights, tandas and notes stay in your own browser. Use the backup file in the app to move them to another device.
